@@ -1,0 +1,36 @@
+version: '3.8'
+
+services:
+  rag-app:
+    build: .
+    container_name: saudi-rag-app
+    ports:
+      - "8501:8501"
+    volumes:
+      - .:/app
+    # To enable GPU access in the container for embeddings
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    # Ollama is expected to be running on the host machine.
+    # We use host networking to allow the container to access it.
+    network_mode: host
+    environment:
+      - OLLAMA_HOST=http://host.docker.internal:11434 # For Mac/Windows
+      # On Linux with host networking, localhost or 127.0.0.1 should work.
+      - OLLAMA_BASE_URL=http://127.0.0.1:11434
+
+  mlflow:
+    image: python:3.10-slim
+    container_name: mlflow-server
+    command: >
+      sh -c "pip install mlflow &&
+             mlflow server --host 0.0.0.0 --port 5000 --backend-store-uri /mlflow_data"
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./mlflow_data:/mlflow_data

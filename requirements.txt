@@ -1,0 +1,22 @@
+# Core RAG & App
+streamlit
+langchain
+langchain-community
+langchain-chroma
+langchain-text-splitters
+ollama
+requests
+# Embeddings
+sentence-transformers
+torch
+
+# Data & MLOps
+dvc[s3] # Or other remote storage like gdrive, ssh
+mlflow
+prefect
+psutil
+pandas
+datasets # For HuggingFace dataset loading
+
+# Testing
+pytest

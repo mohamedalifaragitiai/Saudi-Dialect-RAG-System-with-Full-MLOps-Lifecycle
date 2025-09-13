@@ -1,0 +1,5 @@
+outs:
+- md5: cc63b3836283d97d9ab68b3a854eef88
+  size: 188276
+  hash: md5
+  path: saudi-dialect-test-samples.json
